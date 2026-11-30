@@ -1,4 +1,4 @@
-"""Read one anonymous observation and invoke the team's public entry point."""
+"""장면 하나의 입력을 읽어 팀의 decide 함수를 실행한다."""
 import argparse
 import json
 from pathlib import Path
