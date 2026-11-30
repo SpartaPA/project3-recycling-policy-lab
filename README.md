@@ -2,16 +2,33 @@
 
 로봇이 물품을 집기 전에 실행·보류·재관측을 결정하는 정책을 팀이 설계하고 구현한다. 재료는 Isaac Sim에서 얻은 세 장면의 전방 영상, 물체 확대 영상, 모델 출력과 깊이 측정값이다. 주문은 실습을 위해 구성했다. 요청과 실제 물체는 다를 수 있다.
 
-## 시작하기
+## 1. 처음 실행하기
 
-Python 3.10 이상에서 저장소 루트에 들어가 다음을 실행한다.
+준비물은 저장소 읽기 권한이 있는 GitHub 계정, Git, Python 3.10 이상이다. 기본 실습은 Python 표준 라이브러리와 저장된 관측을 사용하므로 GPU, ROS 2, Isaac Sim 설치 없이 실행할 수 있다.
+
+GitHub에 등록한 SSH 키를 사용하는 경우 터미널에서 다음을 실행한다.
 
 ```bash
+git clone git@github.com:SpartaPA/project3-recycling-policy-lab.git
+cd project3-recycling-policy-lab
+python3 --version
 python3 run_case.py 01 --inspect
-python3 run_case.py 01
 ```
 
-첫 명령은 입력을 보여준다. 둘째 명령은 팀의 exercise.py를 호출한다. 처음에는 미구현 메시지가 나온다. 02, 03도 같은 방식으로 실행한다. observations 아래의 이미지를 함께 확인한다.
+HTTPS 인증을 쓰는 경우 첫 줄을 `git clone https://github.com/SpartaPA/project3-recycling-policy-lab.git`로 바꾼다. Windows에서 Python Launcher를 사용하면 `python3` 대신 `py -3`을 쓴다. 비공개 저장소이므로 복제할 때 ‘Repository not found’가 뜨면 브라우저에서 같은 계정으로 저장소가 열리는지 먼저 확인한다.
+
+| 실행 또는 열 파일 | 확인할 내용 |
+|---|---|
+| `python3 run_case.py 01 --inspect` | 터미널의 JSON에서 주문(request), 관측(observation), 행동 후보(action)를 찾는다. |
+| [01/front.png](observations/01/front.png) · [01/object.png](observations/01/object.png) | 전방 영상과 물체 확대 영상을 나란히 본다. 각 영상에서 볼 수 있는 근거와 JSON에서만 알 수 있는 값을 적는다. |
+| `python3 run_case.py 01` | 처음에는 “exercise.py에 팀의 decide 함수를 구현하세요.”가 뜬다. 여기까지 오면 설치와 입력 읽기가 끝난 것이다. |
+| `python3 run_case.py 02` · `python3 run_case.py 03` | 구현 후 같은 정책을 다른 주문과 관측에 적용한다. 각 실행은 독립된 한 회차다. |
+
+## 2. 코딩을 시작할 위치
+
+[run_case.py](run_case.py)는 장면 번호로 입력을 읽고 [exercise.py](exercise.py)의 `decide(request, observation, action)`를 호출한다. 팀은 이 함수를 시작점으로 구현한다. 내부 모듈 구성과 전략 선택 방식은 팀이 정한다. 함수가 반환한 사전은 터미널에 JSON으로 출력된다. 현재 실행기는 저장된 관측 한 건만 읽으므로 `reobserve`를 반환해도 카메라가 자동으로 다시 촬영되지는 않는다.
+
+**추천 작업 순서**　① 아래 입력 계약 확인 → ② [아키텍처 읽기·설계 안내](architecture-guide.md)에 따라 설계 → ③ [팀 설계서](팀-설계서.md)에 시험 전 가설 기록 → ④ 구현 및 두 전략 비교. 안내 문서의 구성도에서 팀이 채워야 할 범위를 확인할 수 있다.
 
 ## 입력과 출력 계약
 
